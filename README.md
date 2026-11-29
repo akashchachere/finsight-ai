@@ -1,6 +1,6 @@
-# FinSight AI: Near-Real-Time Financial Analytics & AI Platform
+<img width="1500" height="1000" alt="synthetic_5_ai_analyst" src="https://github.com/user-attachments/assets/6a3eb5b0-45dc-4711-ae2c-dcf4bb6adaf3" /># FinSight AI: Near-Real-Time Financial Analytics & AI Platform
 
-[![CI](https://github.com/<YOUR-USER>/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR-USER>/finsight-ai/actions)
+[![CI](https://github.com/<akashchachere>/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR-USER>/finsight-ai/actions)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 End-to-end analytics platform for equities: **ETL → PostgreSQL analytics → ML forecasting & anomaly detection → REST API → dashboards → RAG financial analyst**.
@@ -108,6 +108,13 @@ make lint      # ruff
 make bench     # API latency p50/p95
 make stats     # rows, date ranges, models, chunks
 ```
+## Output 
+<img width="1500" height="2100" alt="synthetic_1_market_overview" src="https://github.com/user-attachments/assets/362d48df-a425-4587-b4ae-558fa62e186a" />
+<img width="1500" height="1700" alt="synthetic_2_stock_explorer" src="https://github.com/user-attachments/assets/bc3cad04-0e4c-4767-8570-49acf0588505" />
+<img width="1500" height="1700" alt="synthetic_3_forecasts" src="https://github.com/user-attachments/assets/61a69c27-51b1-4d67-a93b-73329da790d4" />
+<img width="1500" height="2200" alt="synthetic_4_portfolio" src="https://github.com/user-attachments/assets/e8950828-4913-4ce5-9166-9132b2c36a49" />
+<img width="1500" height="1000" alt="synthetic_5_ai_analyst" src="https://github.com/user-attachments/assets/f4d10348-bfe5-4edd-824e-7af99c8a033c" />
+
 
 ## Docs
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DETAILS.md`](docs/DETAILS.md) (phase-by-phase notes) ·
