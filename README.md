@@ -1,6 +1,5 @@
-<img width="1500" height="1000" alt="synthetic_5_ai_analyst" src="https://github.com/user-attachments/assets/6a3eb5b0-45dc-4711-ae2c-dcf4bb6adaf3" /># FinSight AI: Near-Real-Time Financial Analytics & AI Platform
 
-[![CI](https://github.com/<akashchachere>/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR-USER>/finsight-ai/actions)
+[![CI](https://github.com/<akashchachere>/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<akashchachere>/finsight-ai/actions)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 End-to-end analytics platform for equities: **ETL → PostgreSQL analytics → ML forecasting & anomaly detection → REST API → dashboards → RAG financial analyst**.
