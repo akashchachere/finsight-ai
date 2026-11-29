@@ -107,10 +107,20 @@ make bench     # API latency p50/p95
 make stats     # rows, date ranges, models, chunks
 ```
 ## Output 
+# Market Overview: Screener, Risk vs Return & Anomalies
+Streamlit dashboard home: KPIs, top gainers/losers/most volatile stocks, a risk-vs-return scatter coloured by Sharpe ratio, a sortable screener and the latest anomalies flagged by the Isolation Forest. All numbers come from SQL views (window functions, CTEs) served through a FastAPI backend.
 <img width="1500" height="2100" alt="synthetic_1_market_overview" src="https://github.com/user-attachments/assets/362d48df-a425-4587-b4ae-558fa62e186a" />
+# Stock Explorer: Candlesticks, MA50/200 & Anomaly Markers
+Per-stock view with candlestick chart, 50/200-day moving averages, volume and purple markers on days the Isolation Forest flagged as unusual (hover shows the reason: volume spike, gap, volatility jump). Also includes volatility/drawdown charts and a live 5-minute quote with VWAP.
 <img width="1500" height="1700" alt="synthetic_2_stock_explorer" src="https://github.com/user-attachments/assets/bc3cad04-0e4c-4767-8570-49acf0588505" />
+# ML Forecasts with Honest Out-of-Sample Evaluation
+XGBoost forecasts for next-day direction, next-day return and 5-day volatility, shown next to their walk-forward (out-of-sample) accuracy and naive baselines. The app warns when a model has no real edge, because daily stock direction is close to a coin flip. Volatility was the most predictable target: [X]% lower error than the naive forecast.
 <img width="1500" height="1700" alt="synthetic_3_forecasts" src="https://github.com/user-attachments/assets/61a69c27-51b1-4d67-a93b-73329da790d4" />
+# Portfolio Risk Analytics
+Editable holdings with P&L, allocation, annualised volatility, Sharpe ratio, max drawdown, 1-day 95% VaR, diversification ratio and a return correlation heatmap. Risk uses current weights held constant over the chosen lookback window.
 <img width="1500" height="2200" alt="synthetic_4_portfolio" src="https://github.com/user-attachments/assets/e8950828-4913-4ce5-9166-9132b2c36a49" />
+# RAG Financial Analyst with Cited Answers
+Chat interface over company filings and earnings calls. Retrieval uses pgvector hybrid search (vector + full-text, fused with Reciprocal Rank Fusion), combined with live market metrics from the database. Answers carry [D1]-style citations with document and page. Works with Ollama, OpenAI or Anthropic.
 <img width="1500" height="1000" alt="synthetic_5_ai_analyst" src="https://github.com/user-attachments/assets/f4d10348-bfe5-4edd-824e-7af99c8a033c" />
 
 
