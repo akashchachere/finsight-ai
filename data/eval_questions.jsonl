@@ -1,0 +1,5 @@
+{"question": "What was the operating margin in the quarter?", "symbol": "DEMO.NS", "expect": ["21.4 percent"]}
+{"question": "What did management say about attrition?", "symbol": "DEMO.NS", "expect": ["attrition fell"]}
+{"question": "What are the key risks to margins?", "symbol": "DEMO.NS", "expect": ["currency volatility"]}
+{"question": "How much revenue comes from generative AI?", "symbol": "DEMO.NS", "expect": ["below 3 percent"]}
+{"question": "What dividend was declared?", "symbol": "DEMO.NS", "expect": ["interim dividend"]}

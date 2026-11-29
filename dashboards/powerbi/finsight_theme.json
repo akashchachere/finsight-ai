@@ -1,0 +1,14 @@
+{
+  "name": "FinSight",
+  "dataColors": ["#1976D2", "#F57C00", "#2E7D32", "#C62828", "#7B1FA2", "#00838F", "#6D4C41", "#9E9E9E"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#1976D2",
+  "good": "#2E7D32",
+  "bad": "#C62828",
+  "neutral": "#F57C00",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F2933" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#52606D" }
+  }
+}

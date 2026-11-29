@@ -1,0 +1,22 @@
+[project]
+name = "finsight-ai"
+version = "1.0.0"
+description = "Near-real-time financial analytics platform: ETL, SQL analytics, ML forecasting, RAG analyst"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["models", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008"]          # long lines are tolerated; B008 = FastAPI Depends() in defaults
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

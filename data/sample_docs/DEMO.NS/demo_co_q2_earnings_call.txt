@@ -1,0 +1,27 @@
+FICTIONAL SAMPLE DOCUMENT FOR TESTING THE PIPELINE. Demo Co Ltd does not exist; none of these statements are real.
+
+Demo Co Ltd. Q2 FY25 Earnings Call Transcript (fictional)
+
+Operator: Welcome to the Demo Co Ltd second quarter earnings call. I will now hand over to the Chief Executive Officer, Asha Verma.
+
+Asha Verma, CEO: Thank you. Revenue for the quarter was 4,820 crore rupees, a growth of 9.2 percent year on year in constant currency. Our operating margin was 21.4 percent, which is 60 basis points lower than the previous quarter, mainly because of wage hikes and investments in our artificial intelligence practice. Deal wins were strong, with total contract value of 3.1 billion dollars, of which 1.4 billion dollars were large deals.
+
+Demand in banking and financial services remained resilient, but discretionary spending in retail and consumer goods stayed soft. Clients continue to prioritise cost optimisation and vendor consolidation programmes. We see early signs of recovery in North America, while Europe remains cautious on new project starts.
+
+Rohan Mehta, CFO: Free cash flow conversion was 104 percent of net profit. Our headcount stood at 312,000, and attrition fell to 12.8 percent on a trailing twelve month basis, the lowest in eight quarters. The utilisation rate improved to 85 percent. We expect margin to stay in a band of 20.5 to 22 percent for the full year, with wage increases effective from the third quarter. The board has declared an interim dividend of 10 rupees per share.
+
+Question and answer session.
+
+Analyst: Can you comment on the outlook for the next two quarters and the pricing environment?
+
+Asha Verma: We expect sequential growth to improve in the second half, driven by the ramp up of large deals signed this year. Pricing remains stable for renewals, though new deals are competitive. We are not seeing significant discounting beyond what is normal for multi year contracts.
+
+Analyst: What are the key risks to margins?
+
+Rohan Mehta: The key risks are currency volatility, particularly a stronger rupee, higher subcontracting costs if demand picks up faster than hiring, and the timing of wage hikes. We hedge a large part of our exposure for the next four quarters, which cushions near term currency swings.
+
+Analyst: How is generative AI contributing to revenue?
+
+Asha Verma: Generative AI related work is now part of more than 250 active client engagements. It is still a small share of revenue, below 3 percent, but it is influencing deal structures, with clients asking for productivity commitments of 15 to 30 percent in renewals. We view this as a deflationary pressure on pure effort based billing, offset by new advisory and platform work.
+
+Operator: That concludes the call. Thank you for joining.

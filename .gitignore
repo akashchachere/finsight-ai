@@ -1,0 +1,14 @@
+.env
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+models/*.joblib
+reports/*
+!reports/.gitkeep
+data/docs/*
+!data/docs/.gitkeep
+!data/docs/README.md
+.DS_Store

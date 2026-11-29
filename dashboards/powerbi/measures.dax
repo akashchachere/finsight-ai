@@ -1,0 +1,92 @@
+// =====================================================================
+// FinSight AI: DAX measures
+// Table names assume the renames in connection.pq.
+// Create a "_Measures" table (Enter Data > empty) and add these there.
+// =====================================================================
+
+// ---------- Calculated tables ----------
+DimDate = CALENDAR ( MIN ( PriceMetrics[trade_date] ), MAX ( PriceMetrics[trade_date] ) )
+// Relationships: DimDate[Date] 1->* PriceMetrics[trade_date]; Stocks[symbol] 1->* PriceMetrics[symbol],
+// StockSummary[symbol], Anomalies[symbol], LatestPredictions[symbol], OOFPredictions[symbol].
+// Mark DimDate as a date table (Table tools > Mark as date table).
+
+// ---------- Prices & returns (respect date slicer) ----------
+Last Date = MAX ( PriceMetrics[trade_date] )
+
+Close (period end) =
+VAR d = MAX ( PriceMetrics[trade_date] )
+RETURN CALCULATE ( MAX ( PriceMetrics[close] ), PriceMetrics[trade_date] = d )
+
+Close (period start) =
+VAR d = MIN ( PriceMetrics[trade_date] )
+RETURN CALCULATE ( MAX ( PriceMetrics[close] ), PriceMetrics[trade_date] = d )
+
+Period Return % =
+DIVIDE ( [Close (period end)], [Close (period start)] ) - 1
+
+Day Change % =
+VAR d = MAX ( PriceMetrics[trade_date] )
+RETURN CALCULATE ( MAX ( PriceMetrics[daily_return] ), PriceMetrics[trade_date] = d )
+
+// ---------- Risk ----------
+Annualised Volatility = STDEV.S ( PriceMetrics[daily_return] ) * SQRT ( 252 )
+
+Annualised Return = AVERAGE ( PriceMetrics[daily_return] ) * 252
+
+Sharpe (rf=0) = DIVIDE ( [Annualised Return], [Annualised Volatility] )
+
+Max Drawdown = MIN ( PriceMetrics[drawdown] )
+
+Current Drawdown =
+VAR d = MAX ( PriceMetrics[trade_date] )
+RETURN CALCULATE ( MAX ( PriceMetrics[drawdown] ), PriceMetrics[trade_date] = d )
+
+Current Vol 30d =
+VAR d = MAX ( PriceMetrics[trade_date] )
+RETURN CALCULATE ( MAX ( PriceMetrics[vol_30d] ), PriceMetrics[trade_date] = d )
+
+Up Days % =
+DIVIDE (
+    COUNTROWS ( FILTER ( PriceMetrics, PriceMetrics[daily_return] > 0 ) ),
+    COUNTROWS ( FILTER ( PriceMetrics, NOT ISBLANK ( PriceMetrics[daily_return] ) ) )
+)
+
+Worst Day % = MIN ( PriceMetrics[daily_return] )
+Best Day %  = MAX ( PriceMetrics[daily_return] )
+
+// ---------- Signals ----------
+Volume Spike Days = CALCULATE ( COUNTROWS ( PriceMetrics ), PriceMetrics[volume_ratio] > 2 )
+
+Above MA200 =
+VAR d = MAX ( PriceMetrics[trade_date] )
+RETURN
+    CALCULATE (
+        IF ( MAX ( PriceMetrics[close] ) > MAX ( PriceMetrics[ma_200] ), "Above", "Below" ),
+        PriceMetrics[trade_date] = d
+    )
+
+Anomaly Count = COUNTROWS ( Anomalies )
+
+// ---------- Cross-sectional (StockSummary) ----------
+Avg 1M Return (all stocks)  = AVERAGE ( StockSummary[ret_1m] )
+Avg Volatility (all stocks) = AVERAGE ( StockSummary[ann_volatility] )
+Stocks Tracked              = DISTINCTCOUNT ( StockSummary[symbol] )
+
+// ---------- Model scorecard (walk-forward, out-of-sample) ----------
+Direction Accuracy =
+VAR allRows = FILTER ( OOFPredictions, OOFPredictions[model_name] = "xgb_direction" )
+VAR hits = FILTER ( allRows, ( OOFPredictions[pred] > 0.5 ) = ( OOFPredictions[actual] = 1 ) )
+RETURN DIVIDE ( COUNTROWS ( hits ), COUNTROWS ( allRows ) )
+
+Naive Baseline Accuracy =
+VAR allRows = FILTER ( OOFPredictions, OOFPredictions[model_name] = "xgb_direction" )
+VAR upPct = DIVIDE ( COUNTROWS ( FILTER ( allRows, OOFPredictions[actual] = 1 ) ), COUNTROWS ( allRows ) )
+RETURN MAX ( upPct, 1 - upPct )      // always-predict-majority
+
+Edge vs Baseline (pp) = ( [Direction Accuracy] - [Naive Baseline Accuracy] ) * 100
+
+// ---------- Formatting helpers ----------
+Return Colour = IF ( [Period Return %] >= 0, "#2E7D32", "#C62828" )   // use in Conditional formatting > Field value
+
+Subtitle =
+"Data as of " & FORMAT ( [Last Date], "DD MMM YYYY" ) & "  |  " & [Stocks Tracked] & " stocks"
