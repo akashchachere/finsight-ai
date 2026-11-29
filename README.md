@@ -1,5 +1,4 @@
-
-[![CI](https://github.com/<akashchachere>/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<akashchachere>/finsight-ai/actions)
+[![CI](https://github.com/akashchachere/finsight-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/akashchachere/finsight-ai/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 End-to-end analytics platform for equities: **ETL → PostgreSQL analytics → ML forecasting & anomaly detection → REST API → dashboards → RAG financial analyst**.
